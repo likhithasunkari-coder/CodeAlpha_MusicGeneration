@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>AI Music Studio — CodeAlpha Task 3</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}" />
+</head>
+<body>
+  <main class="console-shell">
+    <header class="console-header">
+      <div class="brand">
+        <span class="led-indicator"></span>
+        <div>
+          <h1>SYNTH STUDIO</h1>
+          <p>MARKOV SEQUENCE ENGINE &bull; MIDI EXPORT</p>
+        </div>
+      </div>
+    </header>
+
+    <section class="controls-rack">
+      <div class="rack-module">
+        <label for="styleSelect">STYLE DATASET</label>
+        <select id="styleSelect">
+          <option value="classical">Classical (Arpeggios &amp; Motifs)</option>
+          <option value="jazz">Jazz (ii-V-I &amp; Dorian)</option>
+          <option value="ambient">Ambient (Pentatonic)</option>
+          <option value="lofi">Lo-Fi Chill (Warm Chords)</option>
+          <option value="blues">Blues (12-Bar Scale)</option>
+          <option value="cinematic">Cinematic (Minor Score)</option>
+          <option value="synthwave">Synthwave (80s Arp)</option>
+          <option value="raga">Raga Yaman (Modal)</option>
+        </select>
+      </div>
+
+      <div class="rack-module">
+        <label for="lengthRange">SEQUENCE <span id="lengthVal">24</span></label>
+        <input type="range" id="lengthRange" min="12" max="48" value="24" />
+      </div>
+
+      <div class="rack-module">
+        <label for="tempoRange">TEMPO <span id="tempoVal">120</span> BPM</label>
+        <input type="range" id="tempoRange" min="70" max="160" value="120" />
+      </div>
+    </section>
+
+    <section class="display-screen">
+      <div class="screen-meta">
+        <span id="vizStatus">READY &mdash; SELECT DATASET &amp; GENERATE</span>
+        <span id="noteCount">00 NOTES</span>
+      </div>
+      <div class="piano-roll" id="pianoRoll">
+        <div class="empty-state">No sequence loaded in buffer</div>
+      </div>
+    </section>
+
+    <footer class="transport-bar">
+      <button class="btn btn-amber" id="generateBtn" onclick="generateMusic()">
+        Generate Track
+      </button>
+      <button class="btn btn-deck" id="playBtn" onclick="togglePlayback()" disabled>
+        Play Preview
+      </button>
+      <button class="btn btn-ghost" id="downloadBtn" onclick="downloadMidi()" disabled>
+        Export
+      </button>
+    </footer>
+  </main>
+
+  <script src="{{ url_for('static', filename='script.js') }}"></script>
+</body>
+</html>
